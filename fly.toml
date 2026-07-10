@@ -1,3 +1,8 @@
+# fly.toml app configuration file generated for axum-greeniem on 2026-07-10T21:39:10Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
 app = 'axum-greeniem'
 primary_region = 'sin'
 
@@ -6,11 +11,11 @@ primary_region = 'sin'
 
 [env]
   BIND_ADDR = '0.0.0.0:8080'
-  DATABASE_NAME = 'greeniem-yew'
   BURST_LIMIT = '60'
   BURST_WINDOW_SECS = '60'
-  LOGIN_MAX_ATTEMPTS = '5'
+  DATABASE_NAME = 'greeniem-yew'
   LOGIN_LOCKOUT_SECS = '300'
+  LOGIN_MAX_ATTEMPTS = '5'
 
 [http_service]
   internal_port = 8080
@@ -23,7 +28,7 @@ primary_region = 'sin'
   [[http_service.checks]]
     interval = '15s'
     timeout = '5s'
-    grace_period = '60s'
+    grace_period = '1m0s'
     method = 'GET'
     path = '/health'
 
@@ -31,3 +36,4 @@ primary_region = 'sin'
   memory = '256mb'
   cpu_kind = 'shared'
   cpus = 1
+  memory_mb = 256
